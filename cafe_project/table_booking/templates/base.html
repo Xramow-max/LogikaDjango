@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Мій Django сайт{% endblock %}</title>
+</head>
+<body>
+    <header>
+       <nav class="p-3 mb-2 bg-success text-white">
+             <div>
+               <a href="/table-booking/tables/">Столики</a>
+               <a href="/table-booking/clients/">Клієнти</a>
+                 <a href="/table-booking/bookings/">Бронювання</a>
+             </div>
+       </nav>
+        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+          <div class="container-fluid">
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+              <div class="navbar-nav">
+                <a class="nav-link" href="/table-booking/tables/">Столики</a>
+                <a class="nav-link" href="/table-booking/clients/">Клієнти</a>
+                  <a class="nav-link" href="/table-booking/bookings/">Бронювання</a>
+              </div>
+            </div>
+         </div>
+        </nav>
+    </header>
+    <hr>
+    <main >
+          {% if user.is_authenticated %}
+    <li>
+        <a href="/accounts/logout/">Вихід</a>
+      </li>
+    {% else %}
+      <li>
+        <a href="/accounts/login/">Вхід</a>
+      </li>
+      <li>
+        <a href="/accounts/register/">Зареєструватися</a>
+      </li>
+{% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    <hr>
+</body>
+</html>
